@@ -14,7 +14,7 @@ never printed, never logged. API: https://zernio.com/api/v1, "Authorization: Bea
 
 Every answer is one JSON line on stdout. A refusal is {"error": "<Hebrew line>"} with exit code 1.
 """
-import argparse, getpass, json, os, sys, time, uuid, urllib.request, urllib.error
+import argparse, json, os, sys, termios, time, uuid, urllib.request, urllib.error
 from datetime import datetime
 
 BASE = "https://zernio.com/api/v1"
@@ -189,6 +189,21 @@ def save_key(k):
 
 
 def setkey():
+    """typing stays invisible from the first moment to the last, the check with Zernio included, so a paste never shows"""
+    if not sys.stdin.isatty():
+        raise Refusal("את המפתח מדביקים בחלון של הטרמינל, לא דרך Claude")
+    fd = sys.stdin.fileno()
+    before = termios.tcgetattr(fd)
+    quiet = termios.tcgetattr(fd)
+    quiet[3] &= ~termios.ECHO
+    termios.tcsetattr(fd, termios.TCSANOW, quiet)
+    try:
+        _ask_key()
+    finally:
+        termios.tcsetattr(fd, termios.TCSANOW, before)
+
+
+def _ask_key():
     """ask for the key up to three times; a key Zernio refuses is never left behind, and an older key is put back"""
     try:
         old = open(KEY_FILE, encoding="utf-8").read().strip()
@@ -197,7 +212,7 @@ def setkey():
     say = lambda t: print(t, file=sys.stderr)
     for _ in range(3):
         say("\nמדביקים את המפתח מזרניו ולוחצים Enter. לא רואים אותו כשמדביקים, וזה רגיל.")
-        k = getpass.getpass("").strip()
+        k = sys.stdin.readline().strip()
         if not k.startswith("sk_"):
             say("זה לא נראה כמו מפתח של זרניו, הוא צריך להתחיל ב-sk_. מנסים שוב.")
             continue
