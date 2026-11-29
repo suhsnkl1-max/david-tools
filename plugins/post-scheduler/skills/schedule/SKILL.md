@@ -24,13 +24,20 @@ If it says there is no key, walk the user through it one step at a time, waiting
 1. Open https://zernio.com and sign up. The first two accounts are free and need no card. They type their own email and password.
 2. In Zernio's dashboard: "Connections" in the side menu, then "New connection" at the top right, then "Connect" beside Instagram, and again beside TikTok. Each one opens the platform's own login; they log in themselves. Instagram must be a business or creator account; if Zernio says otherwise, say so in one line and stop there.
 3. Open https://zernio.com/dashboard/api-keys , click "Create key", and copy it right away: it starts with `sk_` and is shown only once.
-4. In the Terminal (Cmd+Space, "Terminal", Enter), paste this one line and press Enter, then paste the key when asked:
+4. Open the key prompt for them, so they only paste the key:
+   - Pick a Python: `<this folder>/.venv/bin/python` if it exists (the video kit's own), otherwise `/usr/bin/python3` when `xcode-select -p` succeeds.
+   - Write `/tmp/zernio-key.command` with these three lines, using real absolute paths, then `chmod +x` it and `open` it:
 
-   ```
-   python3 "<the real path of zernio.py>" setkey
-   ```
+     ```
+     #!/bin/bash
+     "<python>" "<absolute path of zernio.py>" setkey
+     echo; read -n 1 -s -r -p "אפשר לסגור את החלון"
+     ```
 
-   Write the real absolute path of `zernio.py` in that line, so it can be pasted as is. If the Terminal answers that `python3` is not found or offers to install developer tools, use the Python of the video kit instead: `<kit folder>/.venv/bin/python3`. **The key is typed by the user only.** Never ask them to paste it into the chat, never read or print the key file.
+   A Terminal window opens and asks for the key. They paste it there (it stays invisible while pasting, which is normal) and press Enter. The window answers "נשמר. מחובר: ...".
+   - If no window opens, give them the one line to paste into Terminal themselves (Cmd+Space, "Terminal", Enter): `"<python>" "<absolute path of zernio.py>" setkey`.
+
+   **The key is typed by the user only, in that window.** Never ask them to paste it into the chat, never read or print the key file. Delete `/tmp/zernio-key.command` afterwards.
 
 Then run `accounts` again: it should list instagram and tiktok with their usernames. Say them back in one line.
 
