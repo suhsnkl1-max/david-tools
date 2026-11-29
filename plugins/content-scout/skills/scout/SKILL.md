@@ -54,7 +54,7 @@ Read the grid with `get_page_text`, `read_page` or `javascript_tool`; scroll 2-3
 
 **Reading numbers in a Hebrew or other non-English interface:** first strip the invisible direction marks (`/[‎‏‪-‮]/g`), then read `K`/`M` and also `אלף`/`מיליון`, and `צפיות`/`views`, `לייקים`/`likes`, `תגובות`/`comments`.
 
-**YouTube Shorts** - search: `https://www.youtube.com/results?search_query=<words>&sp=EgIYAQ%253D%253D` (the `sp=` keeps it to Shorts); each `a[href*="/shorts/"]` card's text holds the title and the views. On an open Short, the likes and comments are in the `aria-label` of its buttons, and the creator is the first `a[href^="/@"]`. Profile: `https://www.youtube.com/@<handle>/shorts`; read the views from the text of `ytd-rich-grid-renderer`.
+**YouTube Shorts** - search: `https://www.youtube.com/results?search_query=<words>&sp=EgIYAQ%253D%253D` (the `sp=` keeps it to Shorts); each `a[href*="/shorts/"]` card's text holds the title and the views. On an open Short, the likes and comments are in the `aria-label` of its buttons, and the creator comes only from YouTube itself, run on any open youtube.com page: `await fetch("/oembed?format=json&url="+encodeURIComponent("https://www.youtube.com/shorts/<id>")).then(r=>r.json())` gives `author_name` and `author_url`. Never take the creator from a link on the page: for a logged-in user the first channel link is one of their own subscriptions. If oembed fails, the creator is `[לא זוהה]` and there is no "פי כמה". Profile: `https://www.youtube.com/@<handle>/shorts`; read the views from the text of `ytd-rich-grid-renderer`.
 
 **Instagram** - search: `https://www.instagram.com/explore/search/keyword/?q=<words>` gives links only, no numbers. Open each post with a full page load. Its author is in `meta[property="og:url"]` (`instagram.com/<author>/reel/<code>/`), and its likes and comments are in `meta[property="og:description"]` ("6,754 likes, 3,139 comments - ..."). Never read the likes from the page's text, which mixes in the comments' own likes. Then open `https://www.instagram.com/<author>/reels/`: each `a[href*="/reel/"]` shows its play count. Collect the counts by code while scrolling (3-4 scrolls), so an older video is reached too: the same page gives the video's views and the creator's median. A photo post or carousel that is not on the reels grid: `לייקים בלבד` if the likes are clearly the post's own, otherwise `[לא נקרא]`.
 
@@ -87,9 +87,15 @@ In the chat, the two lists. Each idea, in this shape:
 ```
 1. [what it is, in a few words] - TikTok
    קישור: <link>
-   1.2M צפיות · 84K לייקים · 1.3K תגובות · מעורבות 7% · פי 6 מהרגיל שלו (חציון מ-18)
+   צפיות: 1.2 מיליון
+   לייקים: 84 אלף
+   תגובות: 1,300
+   מעורבות: 7%
+   פי 6 מהרגיל של <creator> (חציון 200 אלף, מ-18 סרטונים)
    השלד: פתיחה בשאלה על המסך → 3 טעויות, אחת בכל קאט → סיום בהזמנה לתגובות · 28 שניות · מדבר למצלמה
 ```
+
+**Numbers in Hebrew: one per line, plain text, with "אלף" and "מיליון".** Never `K` or `M`: Latin letters beside Hebrew come out scrambled on the screen. Always name the creator the "פי כמה" was measured against.
 
 **Report what is there, and stop.** Never add a line about how the user could use the idea, what it could be "אצלך", or a suggested hook, script or caption. What to make of an idea is the user's.
 
