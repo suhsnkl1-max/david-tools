@@ -52,9 +52,11 @@ Read the grid with `get_page_text`, `read_page` or `javascript_tool`; scroll 2-3
 
 **TikTok** - wait about 4 seconds after loading before reading. Search: `https://www.tiktok.com/search/video?q=<words>`; each card is `[data-e2e="search_video-item"]` or, in the newer layout, `[id^="grid-item-container"]`, and holds the link (`a[href*="/video/"]`), the views (`strong[data-e2e="video-views"]`) and the caption in its text. Cards can repeat: keep one per link. Profile: `https://www.tiktok.com/@<handle>`; each `[data-e2e="user-post-item"]` holds the link, the views (`[data-e2e="video-views"]`) and the caption (the image's `alt`). The first two or three on a profile are often pinned old hits: leave them out of the median.
 
-**YouTube Shorts** - search: `https://www.youtube.com/results?search_query=<words>&sp=EgIYAQ%253D%253D` (the `sp=` keeps it to Shorts). Profile: `https://www.youtube.com/@<handle>/shorts`. Views are written under each one.
+**Reading numbers in a Hebrew or other non-English interface:** first strip the invisible direction marks (`/[‎‏‪-‮]/g`), then read `K`/`M` and also `אלף`/`מיליון`, and `צפיות`/`views`, `לייקים`/`likes`, `תגובות`/`comments`.
 
-**Instagram** - search: `https://www.instagram.com/explore/search/keyword/?q=<words>`. The grid shows no numbers: open the top posts one by one and read likes and comments. Instagram search never shows views, so write `לייקים בלבד`. Profile: `https://www.instagram.com/<handle>/reels/` shows the play count on each reel.
+**YouTube Shorts** - search: `https://www.youtube.com/results?search_query=<words>&sp=EgIYAQ%253D%253D` (the `sp=` keeps it to Shorts); each `a[href*="/shorts/"]` card's text holds the title and the views. On an open Short, the likes and comments are in the `aria-label` of its buttons, and the creator is the first `a[href^="/@"]`. Profile: `https://www.youtube.com/@<handle>/shorts`; read the views from the text of `ytd-rich-grid-renderer`.
+
+**Instagram** - search: `https://www.instagram.com/explore/search/keyword/?q=<words>` gives links only, no numbers. Do not trust the likes on an open post page: the text there mixes the post with its comments' likes. Instead, open the post only to get its author (the first link in its `header`), then open `https://www.instagram.com/<author>/reels/`: each `a[href*="/reel/"]` there shows its play count, so the same page gives the video's views (find its code in the links) and the creator's median. A photo post or carousel that is not on the reels grid: `לייקים בלבד` if the likes are clearly the post's own, otherwise `[לא נקרא]`.
 
 From every search, keep a shortlist of about 8 candidates: the biggest by views (or likes where there are no views).
 
