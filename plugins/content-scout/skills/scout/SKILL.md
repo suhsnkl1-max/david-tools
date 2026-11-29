@@ -42,7 +42,7 @@ Then say how long: **"זה ייקח בערך 10-15 דקות. אני אגיד מ�
 
 Look in this folder for their profile: `me/`, `base/`, `1-me/`, or files named `voice`, `audience`, `me`, `summary`, `CLAUDE.md`. Read who they are and who they talk to. If nothing is there, ask once, in one line: "למי את/ה מדבר/ת, במשפט אחד?" and save the answer at the top of `scout/מעקב.md`.
 
-This is only for the filter in step 5 and the one line in step 6. Never copy any of it anywhere outside this folder.
+This is only for the filter in step 5. Never copy any of it anywhere outside this folder.
 
 ## 3. Look
 
@@ -89,10 +89,9 @@ In the chat, the two lists. Each idea, in this shape:
    קישור: <link>
    1.2M צפיות · 84K לייקים · 1.3K תגובות · מעורבות 7% · פי 6 מהרגיל שלו (חציון מ-18)
    השלד: פתיחה בשאלה על המסך → 3 טעויות, אחת בכל קאט → סיום בהזמנה לתגובות · 28 שניות · מדבר למצלמה
-   אצלך: [one line, how this skeleton could carry something of the user's own, from their profile]
 ```
 
-**Borrow the skeleton, never the words.** The "אצלך" line names the user's own material in a few words. It is not a hook, a script or a caption, and those are not written here.
+**Report what is there, and stop.** Never add a line about how the user could use the idea, what it could be "אצלך", or a suggested hook, script or caption. What to make of an idea is the user's.
 
 Then save every kept idea (not just the 10 shown) to `scout/רעיונות.md` in this folder, newest run on top, under a heading with the date and the topic. Add the topic and the search phrases to `scout/מעקב.md` under "נושאים שחיפשתי". Create the `scout/` folder if it is missing.
 
