@@ -21,9 +21,9 @@ Run `zernio.py accounts`.
 
 If it says there is no key, walk the user through it one step at a time, waiting for "סיימתי" after each. Open each page for them in their browser (`open <url>`) instead of only naming it.
 
-1. Open https://zernio.com and sign up (free). They type their own email and password.
+1. Open https://zernio.com and sign up. The first two accounts are free and need no card. They type their own email and password.
 2. In Zernio's dashboard, connect Instagram and TikTok. Each one opens the platform's own login; they log in themselves. Instagram must be a business or creator account; if Zernio says otherwise, say so in one line and stop there.
-3. In Zernio's dashboard, find the API keys page, create a key, and copy it. It starts with `sk_`.
+3. Open https://zernio.com/dashboard/api-keys , click "Create API key", and copy it right away: it starts with `sk_` and is shown only once.
 4. In the Terminal (Cmd+Space, "Terminal", Enter), paste this one line and press Enter, then paste the key when asked:
 
    ```
