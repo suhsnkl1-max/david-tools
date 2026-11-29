@@ -30,7 +30,7 @@ If it says there is no key, walk the user through it one step at a time, waiting
    python3 "<the real path of zernio.py>" setkey
    ```
 
-   Write the real absolute path in that line (what `${CLAUDE_PLUGIN_ROOT}` is in this session), so it can be pasted as is. **The key is typed by the user only.** Never ask them to paste it into the chat, never read or print the key file.
+   Write the real absolute path of `zernio.py` in that line, so it can be pasted as is. If the Terminal answers that `python3` is not found or offers to install developer tools, use the Python of the video kit instead: `<kit folder>/.venv/bin/python3`. **The key is typed by the user only.** Never ask them to paste it into the chat, never read or print the key file.
 
 Then run `accounts` again: it should list instagram and tiktok with their usernames. Say them back in one line.
 
@@ -40,7 +40,7 @@ From what the user said, settle four things:
 
 - **The file.** A video (`.mp4`, `.mov`) or up to 20 images (`.jpg`, `.png`, `.webp`) for a carousel. If they did not name one, look in this folder for finished work (for example `גלם/סרטונים מוכנים/`, `גלם/קרוסלות מוכנות/`) and offer the newest few by number.
 - **Platforms.** `ig`, `tt`, or both. Default both.
-- **Date and time,** on the user's own clock (`accounts` prints the computer's zone). Turn "מחר ב-7 בערב" into a real date and 24-hour time.
+- **Date and time,** on the user's own clock (`accounts` prints the computer's zone). Turn "מחר ב-7 בערב" into a real date (`YYYY-MM-DD`) and 24-hour time (`HH:MM`). Get today's date from the computer (`date`), never from memory. The tool refuses a time that already passed.
 - **The caption.** Use the caption they gave, or the caption saved beside the file. If there is none, ask for it. If they ask you to write one and the folder has their voice (`me/voice.md` or similar), write a short one in their voice and show it as part of step 2. Never post a caption they have not seen.
 
 ## 2. Show it and wait

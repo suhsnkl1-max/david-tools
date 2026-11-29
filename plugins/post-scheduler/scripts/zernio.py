@@ -14,7 +14,8 @@ never printed, never logged. API: https://zernio.com/api/v1, "Authorization: Bea
 
 Every answer is one JSON line on stdout. A refusal is {"error": "<Hebrew line>"} with exit code 1.
 """
-import argparse, getpass, json, os, sys, uuid, urllib.request, urllib.error
+import argparse, getpass, json, os, sys, time, uuid, urllib.request, urllib.error
+from datetime import datetime
 
 BASE = "https://zernio.com/api/v1"
 KEY_FILE = os.environ.get("ZERNIO_KEY_FILE") or os.path.expanduser("~/.config/zernio/key")
@@ -121,7 +122,19 @@ def body_for(p, account_id, media, caption, title, date, time_, dry):
     return body
 
 
+def when(date, time_):
+    """a real date and time on this computer's clock, not in the past"""
+    try:
+        t = datetime.strptime(f"{date} {time_}", "%Y-%m-%d %H:%M")
+    except ValueError:
+        raise Refusal("תאריך ושעה צריכים להיות בצורה 2026-12-01 ו-19:00")
+    if t <= datetime.now():
+        raise Refusal("השעה הזו כבר עברה לפי השעון של המחשב")
+    return t.strftime("%Y-%m-%d"), t.strftime("%H:%M")
+
+
 def schedule(a):
+    a.date, a.time = when(a.date, a.time)
     plats = [p.strip() for p in a.platforms.split(",") if p.strip()]
     if not plats or any(p not in CODE for p in plats):
         raise Refusal("פלטפורמות: ig, tt או שתיהן")
@@ -145,7 +158,7 @@ def schedule(a):
         if a.dry and p == "ig":  # Zernio checks a dry run on TikTok only
             out.append({"platform": "instagram", "dry": "not supported by Zernio"})
             continue
-        idem = str(uuid.uuid5(uuid.NAMESPACE_URL, f"{'|'.join(files)}|{p}|{a.date}|{a.time}"))
+        idem = str(uuid.uuid5(uuid.NAMESPACE_URL, f"{'|'.join(files)}|{p}|{a.date}|{a.time}|{int(time.time()) // 600}"))
         status, d = call("POST", "/posts", body_for(p, acc[CODE[p]]["id"], media, caption, a.title, a.date, a.time,
                                                     a.dry), {"Idempotency-Key": idem})
         if a.dry:
@@ -216,6 +229,7 @@ def main():
             call("DELETE", f"/posts/{a.post_id}")
             r = {"cancelled": a.post_id}
         else:
+            a.date, a.time = when(a.date, a.time)
             call("PUT", f"/posts/{a.post_id}", {"scheduledFor": f"{a.date}T{a.time}:00", "timezone": tz()})
             _, g = call("GET", f"/posts/{a.post_id}")
             post = g.get("post") or {}

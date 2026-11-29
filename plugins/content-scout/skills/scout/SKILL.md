@@ -36,13 +36,13 @@ If `scout/מעקב.md` exists in this folder, offer the topics they searched bef
 
 Turn the topic into 2-3 short search phrases (two or three words each; long queries come back empty). Mix their language with English: Hebrew search is thin and noisy, and English shows what already works abroad. Say them in one line so the user can fix them.
 
-Then say how long: **"זה ייקח בערך 10-15 דקות. אני אגיד מה מצאתי."**
+Then say how long. A full run (three platforms) is about 10-15 minutes. When they ask for short ("קצר", "רק טיקטוק"): one platform, one search, at most 5 videos opened, about 5 minutes.
 
 ## 2. Who the user is
 
 Look in this folder for their profile: `me/`, `base/`, `1-me/`, or files named `voice`, `audience`, `me`, `summary`, `CLAUDE.md`. Read who they are and who they talk to. If nothing is there, ask once, in one line: "למי את/ה מדבר/ת, במשפט אחד?" and save the answer at the top of `scout/מעקב.md`.
 
-This is only for the filter in step 5. Never copy any of it anywhere outside this folder.
+This only helps choose search words. Never copy any of it anywhere outside this folder.
 
 ## 3. Look
 
@@ -50,9 +50,11 @@ Open one tab per platform, one after another, never several at once. Move at a p
 
 Read the grid with `get_page_text`, `read_page` or `javascript_tool`; scroll 2-3 times for more. Take a screenshot when the numbers are drawn on images.
 
-**TikTok** - wait about 4 seconds after loading before reading. Search: `https://www.tiktok.com/search/video?q=<words>`; each card is `[data-e2e="search_video-item"]` or, in the newer layout, `[id^="grid-item-container"]`, and holds the link (`a[href*="/video/"]`), the views (`strong[data-e2e="video-views"]`) and the caption in its text. Cards can repeat: keep one per link. Profile: `https://www.tiktok.com/@<handle>`; each `[data-e2e="user-post-item"]` holds the link, the views (`[data-e2e="video-views"]`) and the caption (the image's `alt`). The first two or three on a profile are often pinned old hits: leave them out of the median.
+**TikTok** - wait about 4 seconds after loading before reading. Search: `https://www.tiktok.com/search/video?q=<words>`; each card is `[data-e2e="search_video-item"]` or, in the newer layout, `[id^="grid-item-container"]`, and holds the link (`a[href*="/video/"]`) and the caption in its text. Cards can repeat: keep one per link. **The number on a search card is likes, not views**, whatever its element is called: use it only to pick the shortlist. If the search page shows a notice instead of results (TikTok blocks some sensitive words), try one neighbouring phrase, then say the search was blocked.
+  The real numbers of one video come from its own page, opened with a full page load: `JSON.parse(document.getElementById("__UNIVERSAL_DATA_FOR_REHYDRATION__").textContent).__DEFAULT_SCOPE__["webapp.video-detail"].itemInfo.itemStruct` has `stats.playCount` (views), `stats.diggCount` (likes), `stats.commentCount`, `stats.shareCount`, `stats.collectCount` (saves) and `video.duration` in seconds. The creator is the `@handle` in the link. If that data is missing, views are `[לא נקרא]`.
+  Profile: `https://www.tiktok.com/@<handle>`; each `[data-e2e="user-post-item"]` holds the link and the views (`[data-e2e="video-views"]`, here they are views). A card with `[data-e2e="video-card-badge"]` is pinned: leave pinned ones out of the median.
 
-**Reading numbers in a Hebrew or other non-English interface:** first strip the invisible direction marks (`/[‎‏‪-‮]/g`), then read `K`/`M` and also `אלף`/`מיליון`, and `צפיות`/`views`, `לייקים`/`likes`, `תגובות`/`comments`.
+**Reading numbers in a Hebrew or other non-English interface:** first strip the invisible direction marks (`/[\u200e\u200f\u202a-\u202e]/g`, written with those escapes), then read `K`/`M` and also `אלף`/`מיליון`, and `צפיות`/`views`, `לייקים`/`likes`, `תגובות`/`comments`.
 
 **YouTube Shorts** - search: `https://www.youtube.com/results?search_query=<words>&sp=EgIYAQ%253D%253D` (the `sp=` keeps it to Shorts); each `a[href*="/shorts/"]` card's text holds the title and the views. On an open Short, the likes and comments are in the `aria-label` of its buttons, and the creator comes only from YouTube itself, run on any open youtube.com page: `await fetch("/oembed?format=json&url="+encodeURIComponent("https://www.youtube.com/shorts/<id>")).then(r=>r.json())` gives `author_name` and `author_url`. Never take the creator from a link on the page: for a logged-in user the first channel link is one of their own subscriptions. If oembed fails, the creator is `[לא זוהה]` and there is no "פי כמה". Profile: `https://www.youtube.com/@<handle>/shorts`; read the views from the text of `ytd-rich-grid-renderer`.
 
@@ -66,12 +68,12 @@ For each candidate:
 
 - **Open the video.** Read the likes, comments, and where shown, saves and shares. Read the caption and the first few comments.
 - **Look at the opening.** A screenshot in the first seconds: the on-screen text, the cover, what is in frame. You can see, you cannot hear. If the spoken hook is not written on screen, it is `[לא נשמע]`. Never guess what was said.
-- **Compare with its own creator.** Open the creator's profile grid and read the views of their last 12-20 videos. Take the median. The video's views divided by that median is how far it beat its creator's usual. Write it as `פי 4 מהרגיל שלו (חציון מ-15 סרטונים)`.
+- **Compare with its own creator.** Open the creator's profile grid and read the views of their last 12-20 videos. Take the median. The video's views divided by that median is how far it beat its creator's usual. Fewer than 8 unpinned videos to read: no "פי כמה", say `אין מספיק סרטונים להשוואה`.
 - **Engagement**, when views are known: (likes + comments) / views, as a percentage.
 
 ## 5. Keep only what fits
 
-Drop anything that does not touch the user's audience from step 2, however big it is. A million views for the wrong person is useless.
+Drop anything that is not about the topic the user asked for, however big it is. The topic is theirs to choose: never drop a video because it does not match their profile. The profile from step 2 only helps pick search words when the topic is vague.
 
 Then sort what is left into **two lists**:
 
@@ -99,11 +101,11 @@ In the chat, the two lists. Each idea, in this shape:
 
 **Report what is there, and stop.** Never add a line about how the user could use the idea, what it could be "אצלך", or a suggested hook, script or caption. What to make of an idea is the user's.
 
-Then save every kept idea (not just the 10 shown) to `scout/רעיונות.md` in this folder, newest run on top, under a heading with the date and the topic. Add the topic and the search phrases to `scout/מעקב.md` under "נושאים שחיפשתי". Create the `scout/` folder if it is missing.
+Then save both lists to `scout/רעיונות.md` in this folder, newest run on top, under a heading with the date and the topic. Add the topic and the search phrases to `scout/מעקב.md` under "נושאים שחיפשתי". Create the `scout/` folder if it is missing.
 
 Close every tab you opened.
 
-End with one line: which idea you would start with, and why, in a sentence.
+End with one line on what was not scanned and why (a platform skipped, a search blocked, a creator not identified). No recommendation.
 
 ---
 
