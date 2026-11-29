@@ -50,7 +50,7 @@ Open one tab per platform, one after another, never several at once. Move at a p
 
 Read the grid with `get_page_text`, `read_page` or `javascript_tool`; scroll 2-3 times for more. Take a screenshot when the numbers are drawn on images.
 
-**TikTok** - search: `https://www.tiktok.com/search/video?q=<words>`; each `[data-e2e="search_video-item"]` holds the link and the views. Profile: `https://www.tiktok.com/@<handle>`; each `[data-e2e="user-post-item"]` holds the link, the views (`[data-e2e="video-views"]`) and the caption (the image's `alt`).
+**TikTok** - wait about 4 seconds after loading before reading. Search: `https://www.tiktok.com/search/video?q=<words>`; each card is `[data-e2e="search_video-item"]` or, in the newer layout, `[id^="grid-item-container"]`, and holds the link (`a[href*="/video/"]`), the views (`strong[data-e2e="video-views"]`) and the caption in its text. Cards can repeat: keep one per link. Profile: `https://www.tiktok.com/@<handle>`; each `[data-e2e="user-post-item"]` holds the link, the views (`[data-e2e="video-views"]`) and the caption (the image's `alt`). The first two or three on a profile are often pinned old hits: leave them out of the median.
 
 **YouTube Shorts** - search: `https://www.youtube.com/results?search_query=<words>&sp=EgIYAQ%253D%253D` (the `sp=` keeps it to Shorts). Profile: `https://www.youtube.com/@<handle>/shorts`. Views are written under each one.
 
