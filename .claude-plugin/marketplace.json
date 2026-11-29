@@ -7,6 +7,11 @@
       "name": "content-scout",
       "source": "./plugins/content-scout",
       "description": "סורק אינסטגרם, טיקטוק ושורטס דרך הכרום שלך ומביא רעיונות לתוכן שעבדו"
+    },
+    {
+      "name": "post-scheduler",
+      "source": "./plugins/post-scheduler",
+      "description": "מתזמן סרטונים וקרוסלות לאינסטגרם ולטיקטוק דרך זרניו, בחינם, רק אחרי כן שלך"
     }
   ]
 }
