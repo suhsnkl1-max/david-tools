@@ -4,29 +4,30 @@
 
 ## איך מתקינים
 
-פותחים את קלוד קוד בתיקייה שלך וכותבים לו:
-
-> תתקין לי את הסקאוט מ-github.com/suhsnkl1-max/david-tools
-
-או מדביקים את השורה הזו:
+באפליקציה של קלוד, בלשונית Code, מדביקים את כל הקטע הזה כהודעה ומאשרים:
 
 ```
-/plugin install content-scout --marketplace suhsnkl1-max/david-tools
+תריץ את שתי הפקודות האלה ותגיד לי אם הותקן:
+"$CLAUDE_CODE_EXECPATH" plugin install content-scout --marketplace suhsnkl1-max/david-tools
+"$CLAUDE_CODE_EXECPATH" plugin install post-scheduler --marketplace suhsnkl1-max/david-tools
 ```
 
-זהו. הוא מתקין לבד. בפעם הראשונה שתכתבי "תסרוק לי רעיונות" הוא יעזור לך לחבר את הכרום.
+אחר כך פותחים שיחה חדשה. בפעם הראשונה שתכתבי "תסרוק לי רעיונות" הוא יעזור לך לחבר את הכרום.
 
-**תזמון** (`post-scheduler`), מתקינים באותה דרך:
-
-```
-/plugin install post-scheduler --marketplace suhsnkl1-max/david-tools
-```
-
-בפעם הראשונה שתכתבי "תתזמן" הוא יעביר אותך בחיבור לזרניו (חינם, אינסטגרם וטיקטוק).
+**תזמון** (`post-scheduler`): מותקן באותה הדבקה. בפעם הראשונה שתכתבי "תתזמן" הוא יעביר אותך בחיבור לזרניו (חינם, אינסטגרם וטיקטוק).
 
 ## לעדכן
 
-כותבים לו: "תעדכן את הכלים של דוד".
+מדביקים:
+
+```
+תריץ את הפקודות האלה ותגיד לי אם התעדכן:
+"$CLAUDE_CODE_EXECPATH" plugin marketplace update david-tools
+"$CLAUDE_CODE_EXECPATH" plugin update content-scout@david-tools
+"$CLAUDE_CODE_EXECPATH" plugin update post-scheduler@david-tools
+```
+
+ואז שיחה חדשה.
 
 ## מה יש כאן
 

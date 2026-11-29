@@ -20,11 +20,11 @@ Look for the Claude in Chrome tools (`mcp__claude-in-chrome__*`; if they are lis
 If they are missing or `tabs_context_mcp` fails, stop and walk the user through it, one step at a time, waiting for "סיימתי" after each:
 
 1. In Chrome, open https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn , click "Add to Chrome", sign in with the same Claude account they use here, and pin it (the puzzle-piece icon, then the pin next to Claude).
-2. Quit Chrome completely (Cmd+Q) and open it again. Chrome only notices the connection on startup.
-3. Here, type `/chrome` and choose "Enabled by default". If this is the desktop app and that does nothing, open the Terminal in this folder and run `claude --chrome` instead.
+2. Quit Chrome completely (Cmd+Q), open it again, and leave it open. Chrome only notices the connection on startup.
+3. Try `tabs_context_mcp` again. If it still does not answer: in the Claude desktop app, check that "Claude in Chrome" is turned on among the app's connectors, then start a new conversation in this folder; in the terminal version, type `/chrome` and choose "Enabled by default".
 4. Make sure they are logged into Instagram, TikTok and YouTube in that Chrome. They log in themselves; you never type a password.
 
-Then check with `tabs_context_mcp` that it answers. "Browser extension is not connected" usually means the extension is signed into a different Claude account: `/status` shows which one this session uses.
+Then check with `tabs_context_mcp` that it answers. If it still says it is not connected, the extension is most likely signed into a different Claude account than this app: have them compare the two.
 
 ## 1. Ask the topic
 
@@ -56,7 +56,7 @@ Read the grid with `get_page_text`, `read_page` or `javascript_tool`; scroll 2-3
 
 **YouTube Shorts** - search: `https://www.youtube.com/results?search_query=<words>&sp=EgIYAQ%253D%253D` (the `sp=` keeps it to Shorts); each `a[href*="/shorts/"]` card's text holds the title and the views. On an open Short, the likes and comments are in the `aria-label` of its buttons, and the creator is the first `a[href^="/@"]`. Profile: `https://www.youtube.com/@<handle>/shorts`; read the views from the text of `ytd-rich-grid-renderer`.
 
-**Instagram** - search: `https://www.instagram.com/explore/search/keyword/?q=<words>` gives links only, no numbers. Do not trust the likes on an open post page: the text there mixes the post with its comments' likes. Instead, open the post only to get its author (the first link in its `header`), then open `https://www.instagram.com/<author>/reels/`: each `a[href*="/reel/"]` there shows its play count, so the same page gives the video's views (find its code in the links) and the creator's median. A photo post or carousel that is not on the reels grid: `לייקים בלבד` if the likes are clearly the post's own, otherwise `[לא נקרא]`.
+**Instagram** - search: `https://www.instagram.com/explore/search/keyword/?q=<words>` gives links only, no numbers. Open each post with a full page load. Its author is in `meta[property="og:url"]` (`instagram.com/<author>/reel/<code>/`), and its likes and comments are in `meta[property="og:description"]` ("6,754 likes, 3,139 comments - ..."). Never read the likes from the page's text, which mixes in the comments' own likes. Then open `https://www.instagram.com/<author>/reels/`: each `a[href*="/reel/"]` shows its play count. Collect the counts by code while scrolling (3-4 scrolls), so an older video is reached too: the same page gives the video's views and the creator's median. A photo post or carousel that is not on the reels grid: `לייקים בלבד` if the likes are clearly the post's own, otherwise `[לא נקרא]`.
 
 From every search, keep a shortlist of about 8 candidates: the biggest by views (or likes where there are no views).
 
