@@ -29,6 +29,10 @@ class Refusal(Exception):
     pass
 
 
+class BadKey(Refusal):
+    """Zernio does not know this key"""
+
+
 def tz():
     """this computer's own zone, read on every call so it follows the Mac when the owner travels"""
     try:
@@ -62,7 +66,7 @@ def call(method, path, body=None, headers=None, timeout=60):
         except ValueError:
             d = {}
         if e.code == 401:
-            raise Refusal("זרניו לא מכיר את המפתח. צריך ליצור מפתח חדש בדשבורד ולשמור אותו שוב") from None
+            raise BadKey("זרניו לא מכיר את המפתח. צריך ליצור מפתח חדש בדשבורד ולשמור אותו שוב") from None
         raise Refusal(f"זרניו החזיר {e.code}: {d.get('error') or d.get('message') or e.reason}") from None
     except urllib.error.URLError as e:
         raise Refusal(f"אין חיבור לזרניו: {e.reason}") from None
@@ -176,20 +180,43 @@ def schedule(a):
     return {"results": out}
 
 
-def setkey():
-    print("מדביקים את המפתח מזרניו (מתחיל ב-sk_) ולוחצים Enter. לא רואים אותו בזמן ההקלדה, וזה רגיל.", file=sys.stderr)
-    k = getpass.getpass("").strip()
-    if not k.startswith("sk_"):
-        raise Refusal("זה לא נראה כמו מפתח של זרניו (הוא צריך להתחיל ב-sk_). כלום לא נשמר")
+def save_key(k):
     os.makedirs(os.path.dirname(KEY_FILE), exist_ok=True)
     fd = os.open(KEY_FILE, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
     with os.fdopen(fd, "w") as f:
         f.write(k + "\n")
     os.chmod(KEY_FILE, 0o600)
-    acc = accounts()
-    print("נשמר. מחובר: " + (", ".join(f"{p} ({v['username']})" for p, v in acc.items()) or "עוד אין חשבונות"),
-          file=sys.stderr)
-    return {"saved": True, "accounts": acc}
+
+
+def setkey():
+    """ask for the key up to three times; a key Zernio refuses is never left behind, and an older key is put back"""
+    try:
+        old = open(KEY_FILE, encoding="utf-8").read().strip()
+    except OSError:
+        old = ""
+    say = lambda t: print(t, file=sys.stderr)
+    for _ in range(3):
+        say("\nמדביקים את המפתח מזרניו ולוחצים Enter. לא רואים אותו כשמדביקים, וזה רגיל.")
+        k = getpass.getpass("").strip()
+        if not k.startswith("sk_"):
+            say("זה לא נראה כמו מפתח של זרניו, הוא צריך להתחיל ב-sk_. מנסים שוב.")
+            continue
+        save_key(k)
+        try:
+            acc = accounts()
+        except BadKey as e:
+            if old:
+                save_key(old)
+            else:
+                os.remove(KEY_FILE)
+            say(str(e))
+            continue
+        except Refusal as e:
+            say("נשמר, אבל: " + str(e))
+            return None
+        say("נשמר. מחובר: " + (", ".join(acc) or "עוד לא מחובר אף חשבון"))
+        return None
+    raise Refusal("המפתח לא נשמר. כותבים ל-Claude שזה לא עבד")
 
 
 def main():
@@ -214,7 +241,8 @@ def main():
     a = ap.parse_args()
     try:
         if a.cmd == "setkey":
-            r = setkey()
+            setkey()
+            return
         elif a.cmd == "accounts":
             r = {"accounts": accounts(), "zone": tz()}
         elif a.cmd == "schedule":

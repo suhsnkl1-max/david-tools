@@ -23,7 +23,7 @@ If it says there is no key, walk the user through it one step at a time, waiting
 
 1. Open https://zernio.com and sign up. The first two accounts are free and need no card. They type their own email and password.
 2. In Zernio's dashboard: "Connections" in the side menu, then "New connection" at the top right, then "Connect" beside Instagram, and again beside TikTok. Each one opens the platform's own login; they log in themselves. Instagram must be a business or creator account; if Zernio says otherwise, say so in one line and stop there.
-3. Open https://zernio.com/dashboard/api-keys , click "Create key", and copy it right away: it starts with `sk_` and is shown only once.
+3. Open https://zernio.com/dashboard/api-keys , click "Create key", and copy it right away: it starts with `sk_` and is shown only once. Tell them before they copy it: "אל תדביקי אותו כאן. כשהעתקת, כתבי לי סיימתי, ואני אפתח לך חלון להדבקה." If they paste it in the chat anyway, do not use it: ask them to delete that key in Zernio and create a new one.
 4. Open the key prompt for them, so they only paste the key:
    - Pick a Python: `<this folder>/.venv/bin/python` if it exists (the video kit's own), otherwise `/usr/bin/python3` when `xcode-select -p` succeeds.
    - Write `/tmp/zernio-key.command` with these three lines, using real absolute paths, then `chmod +x` it and `open` it:
